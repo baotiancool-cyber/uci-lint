@@ -1,0 +1,34 @@
+# A clean reference configuration: two radios, one AP each, country set,
+# channels and widths that agree with each other.
+
+config wifi-device 'radio0'
+	option type 'mac80211'
+	option band '2g'
+	option channel '6'
+	option htmode 'HT40'
+	option country 'CN'
+	option disabled '0'
+
+config wifi-device 'radio1'
+	option type 'mac80211'
+	option band '5g'
+	option channel '36'
+	option htmode 'HE80'
+	option country 'CN'
+	option disabled '0'
+
+config wifi-iface 'default_radio0'
+	option device 'radio0'
+	option network 'lan'
+	option mode 'ap'
+	option ssid 'lab-2g'
+	option encryption 'sae'
+	option key 'correct-horse'
+
+config wifi-iface 'default_radio1'
+	option device 'radio1'
+	option network 'wan'
+	option mode 'ap'
+	option ssid 'lab-5g'
+	option encryption 'sae'
+	option key 'correct-horse'

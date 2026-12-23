@@ -1,0 +1,68 @@
+# Deliberately broken: every rule in the README fires at least once here.
+
+config wifi-device 'radio0'
+	option type 'mac80211'
+	option band '2g'
+	option channel '6'
+	option htmode 'HE160'
+	option country 'CN'
+
+config wifi-device 'radio1'
+	option type 'mac80211'
+	option band '5g'
+	option channel '100'
+	option htmode 'HE80'
+
+config wifi-device 'radio2'
+	option type 'mac80211'
+	option band '2g'
+	option channel '6'
+	option country 'CN'
+	option disabled '1'
+
+config wifi-device 'radio3'
+	option type 'mac80211'
+	option band '5g'
+	option channel '100'
+	option country 'CN'
+
+config wifi-device 'radio4'
+	option type 'mac80211'
+	option band '6g'
+	option country 'CN'
+
+config wifi-iface 'orphan'
+	option device 'radio9'
+	option mode 'ap'
+	option ssid 'orphan-net'
+
+config wifi-iface 'unattached'
+	option mode 'ap'
+	option ssid 'floating'
+
+config wifi-iface 'on_disabled'
+	option device 'radio2'
+	option mode 'ap'
+	option ssid 'dead-net'
+	option encryption 'none'
+
+config wifi-iface 'no_ssid'
+	option device 'radio1'
+	option mode 'ap'
+
+config wifi-iface 'dup_a'
+	option device 'radio0'
+	option mode 'ap'
+	option ssid 'same-ssid'
+	option encryption 'sae'
+
+config wifi-iface 'dup_b'
+	option device 'radio0'
+	option mode 'ap'
+	option ssid 'same-ssid'
+	option encryption 'sae'
+	option network 'guest'
+
+config wifi-iface 'meshish'
+	option device 'radio1'
+	option mode 'mesh'

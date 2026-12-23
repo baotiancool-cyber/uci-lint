@@ -1,0 +1,7 @@
+config interface 'lan'
+	option ifname 'eth0'
+	option proto 'static'
+
+config interface 'wan'
+	option ifname 'eth1'
+	option proto 'dhcp'

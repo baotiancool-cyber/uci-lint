@@ -1,0 +1,3 @@
+config interface 'lan'
+	option ifname 'eth0'
+	option proto 'static'
